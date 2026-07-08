@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vota tu MuNa</title>
+    <meta
+      name="description"
+      content="Votacion ciudadana no oficial sobre las propuestas del nuevo Museo Nacional del Ecuador."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#votar" aria-label="Ir al inicio">
+          <span class="brand-mark">M</span>
+          <span>
+            <strong>Vota tu MuNa</strong>
+            <small>Jurado ciudadano no oficial</small>
+          </span>
+        </a>
+        <nav class="topnav" aria-label="Secciones">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#resultados">Resultados demo</a>
+          <a href="#fuentes">Fuentes</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="intro" id="votar">
+          <div class="intro-copy">
+            <p class="eyebrow">Nuevo Museo Nacional del Ecuador</p>
+            <h1>Si tu hubieras sido jurado, que propuesta escogias?</h1>
+            <p class="lead">
+              En vista del revuelo por el proyecto ganador del MuNa, esta
+              pagina propone una votacion ciudadana simple: revisa las
+              propuestas conocidas, arma tu top 3 y comparte tu eleccion.
+            </p>
+            <div class="facts" aria-label="Datos principales">
+              <span>17 finalistas reportados</span>
+              <span>148 propuestas</span>
+              <span>Quito, La Carolina</span>
+            </div>
+          </div>
+
+          <aside class="vote-panel" aria-label="Panel de votacion">
+            <div class="panel-heading">
+              <p class="eyebrow">Tu top 3</p>
+              <span id="selection-count">0/3</span>
+            </div>
+            <ol class="selection-list" id="selection-list"></ol>
+            <div class="panel-actions">
+              <button class="primary-button" id="submit-vote" type="button">
+                Registrar voto
+              </button>
+              <button class="ghost-button" id="clear-selection" type="button">
+                Limpiar
+              </button>
+            </div>
+            <p class="panel-note" id="vote-note">
+              MVP local: guarda el voto en este navegador. La persistencia real
+              queda lista para conectar despues.
+            </p>
+          </aside>
+        </section>
+
+        <section class="toolbar" aria-label="Busqueda y filtros">
+          <label class="search-box">
+            <span>Buscar</span>
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Equipo, propuesta o estado"
+              autocomplete="off"
+            />
+          </label>
+          <label class="filter-box">
+            <span>Estado</span>
+            <select id="status-filter">
+              <option value="todos">Todos</option>
+              <option value="premiado">Premiados</option>
+              <option value="destacado">Destacados</option>
+              <option value="seleccionado">Seleccionados etapa 1</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="project-section" id="proyectos">
+          <div class="section-heading">
+            <p class="eyebrow">Galeria inicial</p>
+            <h2>Escoge hasta 3 propuestas</h2>
+          </div>
+          <div class="project-grid" id="project-grid"></div>
+        </section>
+
+        <section class="share-section" id="compartir" hidden>
+          <div>
+            <p class="eyebrow">Imagen viral</p>
+            <h2>Comparte tu top 3</h2>
+            <p>
+              Genera una imagen cuadrada para historias, X, Instagram o
+              WhatsApp. No usa fotos externas para que el PNG se exporte sin
+              bloqueos del navegador.
+            </p>
+          </div>
+          <div class="share-actions">
+            <button class="primary-button" id="download-share" type="button">
+              Descargar imagen
+            </button>
+            <button class="secondary-button" id="native-share" type="button">
+              Compartir
+            </button>
+            <button class="ghost-button" id="copy-caption" type="button">
+              Copiar texto
+            </button>
+          </div>
+        </section>
+
+        <section class="results-section" id="resultados">
+          <div class="section-heading">
+            <p class="eyebrow">Vista previa</p>
+            <h2>Resultados de esta demo</h2>
+          </div>
+          <div class="results-grid" id="results-grid"></div>
+        </section>
+
+        <section class="sources" id="fuentes">
+          <p class="eyebrow">Fuentes usadas</p>
+          <ul>
+            <li>
+              <a href="https://construccion.museonacional.gob.ec/" target="_blank" rel="noreferrer">
+                Sitio oficial de la convocatoria MuNa
+              </a>
+            </li>
+            <li>
+              <a href="https://construccion.museonacional.gob.ec/resultados-etapa-1/" target="_blank" rel="noreferrer">
+                Resultados oficiales de Etapa 1
+              </a>
+            </li>
+            <li>
+              <a href="https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/" target="_blank" rel="noreferrer">
+                Primicias: ganador Ecos del Sol
+              </a>
+            </li>
+            <li>
+              <a href="https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/" target="_blank" rel="noreferrer">
+                Primicias: reacciones y propuestas finalistas
+              </a>
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+    <script src="./app.js"></script>
+  </body>
+</html>
