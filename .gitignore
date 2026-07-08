@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+ui/dist/
+
+# Test and coverage artifacts
+test-results/
+playwright-report/
+coverage/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local scratch files, raw assets, backups and generated media
+local-files/
+claude-design-temp/
+
+# Tool caches and local machine state
+.codex/
+.wrangler/
+.cache/
+*.log
+.DS_Store

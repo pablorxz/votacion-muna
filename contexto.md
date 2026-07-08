@@ -64,6 +64,7 @@ Fuentes consultadas el 2026-07-08:
 - La convocatoria fue internacional.
 - Segun medios y sitio oficial, la etapa inicial recibio postulaciones de mas de 20 paises; las notas periodisticas hablan de 148 propuestas.
 - El sitio oficial publico 20 equipos seleccionados para la Etapa 2; las notas periodisticas indican que 17 propuestas llegaron a la etapa final.
+- Decision de producto actual: la votacion ciudadana usara los 20 equipos seleccionados, porque no se encontro una lista oficial publica completa de los 17 anteproyectos finales.
 - El proyecto ganador fue anunciado el 6 de julio de 2026.
 - El ganador es "Ecos del Sol", del Estudio Arquitectura Campo Baeza + MAODA.
 - La construccion esta prevista para iniciar en 2027.
@@ -90,7 +91,7 @@ Menciones o propuestas destacadas en medios:
 
 ### Lista oficial de equipos seleccionados en Etapa 1
 
-Usar esta lista como base de candidatos si no se consigue una lista oficial completa de los 17 finalistas. Marcar estado como "seleccionado etapa 1" y no como "finalista" salvo confirmacion:
+Esta lista es la base canonica de opciones para votar. Marcar estado como "seleccionado etapa 1" y no como "finalista" salvo confirmacion especifica:
 
 1. Diego Patricio Oleas Serrano.
 2. Estudio Arquitectura Campo Baeza + MAODA.
@@ -172,13 +173,13 @@ Para lanzar rapido, empezar con 6 tarjetas:
 5. NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP.
 6. Consorcio Norte del Sur o B720 Arquitectura & LERA, segun disponibilidad visual.
 
-Cuando se consiga una lista visual completa, ampliar a 17 finalistas.
+La aplicacion debe mantener los 20 equipos como opciones de votacion, incluso si despues se consigue mas evidencia sobre cuales fueron los 17 anteproyectos finales.
 
-## MVP creado
+## MVP anterior eliminado
 
 Fecha: 2026-07-08.
 
-Archivos:
+El prototipo estatico inicial fue eliminado por decision del usuario. Sus archivos ya no son la base de trabajo:
 
 - `index.html`: estructura de la pagina.
 - `styles.css`: interfaz responsive.
@@ -194,16 +195,16 @@ Funcionamiento actual:
 - Boton de compartir con Web Share API cuando el navegador lo soporta.
 - Fuentes visibles dentro de la pagina.
 
-Limites conocidos:
+Limites de ese prototipo anterior:
 
 - No hay backend todavia; no existen resultados agregados reales.
 - El bloqueo de voto es local y suave.
 - Varias opciones usan imagenes periodisticas externas solo como referencia visual.
-- El dataset completo de 17 finalistas queda pendiente si se consigue una fuente visual completa.
+- El dataset actual pasa a 20 equipos seleccionados, con Supabase como fuente runtime prevista.
 
 Siguiente decision tecnica recomendada:
 
 - Para publicar rapido: hosting estatico en Cloudflare Pages o Vercel.
 - Para votos reales: Supabase o Turso con tabla `votes`.
-- Guardar cada voto como `top_1`, `top_2`, `top_3`, `created_at`, `ip_hash`, `user_agent_hash`.
+- Guardar cada voto con dos favoritos, correo normalizado, timestamp y senales anti-abuso no publicas.
 - Mostrar resultados agregados solo despues de votar.

@@ -1,0 +1,26 @@
+{
+  "name": "votacion-muna",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --config ui/vite.config.js",
+    "build": "vite build --config ui/vite.config.js",
+    "preview": "vite preview --host 0.0.0.0 --config ui/vite.config.js",
+    "serve:real": "node scripts/local-real-server.mjs",
+    "preview:real": "npm run build && node scripts/local-real-server.mjs",
+    "optimize:images": "node scripts/optimize-supabase-images.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:api:live": "node scripts/smoke-api-functions.mjs",
+    "test:e2e": "playwright test tests/e2e/*.spec.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "sharp": "^0.35.3"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.23.0",
+    "@sveltejs/vite-plugin-svelte": "^7.2.0",
+    "svelte": "^5.56.4",
+    "vite": "^8.1.3"
+  }
+}

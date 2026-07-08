@@ -1,0 +1,1281 @@
+{
+  "metadata": {
+    "campana": "Nuestro MuNa",
+    "fecha_recoleccion": "2026-07-08",
+    "uso": "Dataset semilla/auditoria para cargar propuestas en Supabase; la aplicación publicada debe leer propuestas desde la base de datos en runtime",
+    "pregunta_campana": "Si el MuNa es nuestro, cual habrias elegido tu?",
+    "nota_estado": "Decisión de producto: la votación usará los 20 equipos seleccionados por la fuente oficial. Medios reportan 17 anteproyectos finales, pero no se encontró una lista oficial pública completa de esos 17; conservar estados para no llamar finalista a quien solo esta confirmado como seleccionado.",
+    "derechos_imagenes": "Revisar permisos antes de publicar. Las imágenes descargadas son de medios externos y deben tratarse como material de prototipo o referencia editorial.",
+    "instagram_checklist": {
+      "ultima_revision": "2026-07-08",
+      "leyenda": {
+        "instagram_completo": "Tiene enlace/fuente y texto copiado.",
+        "revisado_sin_instagram": "Ya se reviso y se marco como N/A.",
+        "pendiente": "Falta enlace, fuente o texto."
+      },
+      "conteo_original": {
+        "instagram_completo": 14,
+        "revisado_sin_instagram": 2,
+        "pendiente": 4,
+        "total": 20
+      },
+      "fuente_migrada": "proyectos-muna/checklist-instagram.md",
+      "validacion_json": {
+        "texto_estado_fuente": "instagram.texto_estado",
+        "nota": "El checklist se migro como fuente historica. Para saber si el texto esta realmente copiado, usar instagram.texto_estado.",
+        "instagram_completo_segun_checklist": 14,
+        "instagram_completo_con_texto_copiado": 7,
+        "instagram_completo_sin_texto_copiado": [
+          {
+            "orden_referencia": 4,
+            "equipo": "B720 Arquitectura & LERA",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/b720arquitectos/"
+          },
+          {
+            "orden_referencia": 7,
+            "equipo": "NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/nietosobejano/?hl=en"
+          },
+          {
+            "orden_referencia": 9,
+            "equipo": "Brasil Arquitetura",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/marcelo_ferraz_arq/"
+          },
+          {
+            "orden_referencia": 10,
+            "equipo": "Aires Mateus III, LDA",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/_airesmateus/"
+          },
+          {
+            "orden_referencia": 11,
+            "equipo": "Undurraga Deves Arquitectos",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/undurraga.deves/"
+          },
+          {
+            "orden_referencia": 17,
+            "equipo": "Rafael Viñoly Architects",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/rva_ny"
+          },
+          {
+            "orden_referencia": 20,
+            "equipo": "BIG + EFE + DLPS",
+            "texto_estado": "no_disponible",
+            "url": "https://www.instagram.com/felipeeescudero/"
+          }
+        ]
+      }
+    },
+    "decision_producto": {
+      "actualizado": "2026-07-08",
+      "opciones_votacion": 20,
+      "criterio": "Usar los 20 equipos seleccionados por la fuente oficial como opciones de votación.",
+      "runtime": "El frontend debe leer propuestas desde Supabase, no desde este JSON empaquetado en el build.",
+      "motivo": "Permite corregir nombres, descripciones, estados e imágenes sin redeploy."
+    }
+  },
+  "fuentes_globales": [
+    {
+      "label": "Sitio oficial - Resultados Etapa 1",
+      "url": "https://construccion.museonacional.gob.ec/resultados-etapa-1/",
+      "uso": "Lista oficial de 20 equipos, directores y países."
+    },
+    {
+      "label": "Sitio oficial - Etapa 2",
+      "url": "https://construccion.museonacional.gob.ec/etapa-2/",
+      "uso": "Confirma envío de bases técnicas a 20 equipos y cronograma de Etapa 2."
+    },
+    {
+      "label": "Primicias - Ganador y top 3",
+      "url": "https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/",
+      "uso": "Concepto del ganador, segundo lugar y tercer lugar."
+    },
+    {
+      "label": "Primicias - Finalistas destacados",
+      "url": "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/",
+      "uso": "Imágenes y conceptos de MCMA-MP-EA, SANAA+A0-CPA-JHS, Najas-Arata y NietoSobejano."
+    },
+    {
+      "label": "La Hora - Menciones de honor",
+      "url": "https://www.lahora.com.ec/sociedad/museo-nacional-del-ecuador-ya-tiene-diseno-y-costara-100-millones-20260706-0009.html",
+      "uso": "Nombres de proyectos con mención de honor: Tipografía de Memoria y Estratos de la Memoria."
+    },
+    {
+      "label": "Arquitectura en Blanco - Ecos del Sol",
+      "url": "https://arquitecturaenblanco.com/campo-baeza-maoda-museo-nacional-ecuador/",
+      "uso": "Renders y descripción ampliada del proyecto ganador."
+    },
+    {
+      "label": "Najas Arquitectos - propuesta MuNa",
+      "url": "https://www.instagram.com/p/DadoDzmmAhg/",
+      "uso": "Publicación primaria del equipo sobre su propuesta no seleccionada."
+    },
+    {
+      "label": "Najas Arquitectos - video de propuesta",
+      "url": "https://www.youtube.com/watch?v=1Dx8vwiCLgo",
+      "uso": "Video primario del equipo con render interior de la propuesta."
+    },
+    {
+      "label": "Diez+Muller - mención de honor",
+      "url": "https://www.facebook.com/DiezMullerArquitectos/posts/1492341336030560/",
+      "uso": "Publicación del equipo asociado a Consorcio Norte del Sur con render y mención de honor."
+    },
+    {
+      "label": "PRODUCTORA - Concurso Museo Nacional del Ecuador",
+      "url": "https://productora-df.com.mx/en/news/concurso-museo-nacional-del-ecuador/",
+      "uso": "Fuente primaria del equipo seleccionado para Etapa 2 y colaboradores."
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "campo-baeza-maoda",
+      "orden_referencia": 1,
+      "nombre_proyecto": "Ecos del Sol",
+      "equipo": "Estudio Arquitectura Campo Baeza + MAODA",
+      "director": "Arq. Alberto Campo Baeza",
+      "pais": "España / Ecuador",
+      "estado_concurso": "ganador",
+      "posicion_oficial": 1,
+      "premio_o_mencion": "Primer lugar",
+      "frontend_status": "usable",
+      "concepto_corto": "Una caja de luz y sombra para custodiar el patrimonio nacional.",
+      "descripcion_frontend": "Volumen sobrio y monumental que funciona como contenedor del tesoro nacional. El interior se excava con patios, vacíos y recorridos de luz natural para crear una experiencia museística protegida, silenciosa y vinculada al paisaje andino.",
+      "concepto_fuente_estado": "confirmado_por_medios",
+      "imagenes": [
+        {
+          "src": "imagenes/01-campo-baeza-maoda/01.webp",
+          "tipo": "render_exterior",
+          "alt": "Render exterior de Ecos del Sol, propuesta ganadora de Campo Baeza + MAODA para el nuevo MuNa.",
+          "credito": "Arquitectura en Blanco / Campo Baeza + MAODA",
+          "fuente_url": "https://arquitecturaenblanco.com/campo-baeza-maoda-museo-nacional-ecuador/"
+        },
+        {
+          "src": "imagenes/01-campo-baeza-maoda/02.webp",
+          "tipo": "render_interior",
+          "alt": "Render interior de Ecos del Sol para el nuevo Museo Nacional del Ecuador.",
+          "credito": "Arquitectura en Blanco / Campo Baeza + MAODA",
+          "fuente_url": "https://arquitecturaenblanco.com/campo-baeza-maoda-museo-nacional-ecuador/"
+        },
+        {
+          "src": "imagenes/01-campo-baeza-maoda/03.webp",
+          "tipo": "render_interior",
+          "alt": "Segundo render interior de Ecos del Sol para el nuevo MuNa.",
+          "credito": "Arquitectura en Blanco / Campo Baeza + MAODA",
+          "fuente_url": "https://arquitecturaenblanco.com/campo-baeza-maoda-museo-nacional-ecuador/"
+        },
+        {
+          "src": "imagenes/01-campo-baeza-maoda/04.webp",
+          "tipo": "render_exterior",
+          "alt": "Imagen publicada por Primicias de Ecos del Sol, propuesta ganadora del concurso.",
+          "credito": "Primicias / captura de video",
+          "fuente_url": "https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/"
+        }
+      ],
+      "fuentes": [
+        "https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/",
+        "https://www.lahora.com.ec/sociedad/museo-nacional-del-ecuador-ya-tiene-diseno-y-costara-100-millones-20260706-0009.html",
+        "https://arquitecturaenblanco.com/campo-baeza-maoda-museo-nacional-ecuador/"
+      ],
+      "instagram": {
+        "numero": "01",
+        "estudio": "Estudio Arquitectura Campo Baeza + MAODA",
+        "proyecto": "Ecos del Sol",
+        "enlace_raw": "",
+        "url": null,
+        "enlace_estado": "pendiente",
+        "texto_original": "Pendiente.",
+        "texto_estado": "pendiente",
+        "archivo_original": "proyectos-muna/01-campo-baeza-maoda/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": false,
+        "estado": "pendiente",
+        "etiqueta": "Pendiente: falta enlace y texto",
+        "nota": "Falta enlace y texto.",
+        "linea_original": "- [ ] 01 - Estudio Arquitectura Campo Baeza + MAODA - Ecos del Sol - Pendiente: falta enlace y texto - [instagram.md](01-campo-baeza-maoda/instagram.md)"
+      }
+    },
+    {
+      "id": "mcma-mp-ea",
+      "orden_referencia": 2,
+      "nombre_proyecto": null,
+      "equipo": "MCMA-MP-EA",
+      "director": "Arq. Yadhira Susana Alvarez Castellanos",
+      "pais": "Ecuador",
+      "estado_concurso": "segundo_lugar",
+      "posicion_oficial": 2,
+      "premio_o_mencion": "Segundo lugar",
+      "frontend_status": "usable",
+      "concepto_corto": "Barras paralelas, patios de luz y sombra, y una piel de ladrillo.",
+      "descripcion_frontend": "La propuesta nace de leer el sitio y coser la ciudad con las tramas urbanas existentes. Organiza el museo mediante barras paralelas orientadas hacia La Carolina, unidas por patios de luz y sombra y envueltas en una piel de ladrillo; el Espacio Ecuador articula salas, mediateca, biblioteca y mirador.",
+      "concepto_fuente_estado": "confirmado_por_medios",
+      "imagenes": [
+        {
+          "src": "imagenes/02-mcma-mp-ea/01.webp",
+          "tipo": "render_exterior",
+          "alt": "Render de la propuesta de MCMA-MP-EA para el Museo Nacional del Ecuador.",
+          "credito": "Primicias / Facebook",
+          "fuente_url": "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/02.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 2 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/03.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 3 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/04.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 4 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/05.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 5 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/06.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 6 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/07.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 7 de MCMA-MP-EA para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/02-mcma-mp-ea/08.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 8 de MCMA-MP-EA para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/",
+        "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+      ],
+      "instagram": {
+        "numero": "02",
+        "estudio": "Mendoza Partida y Estudio América",
+        "proyecto": "MCM+A ",
+        "enlace_raw": "https://www.instagram.com/p/Daf2-9zjk6E/",
+        "url": "https://www.instagram.com/p/Daf2-9zjk6E/",
+        "enlace_estado": "disponible",
+        "texto_original": "Con enorme alegría compartimos que nuestra propuesta para el Museo Nacional del Ecuador obtuvo el SEGUNDO LUGAR en el concurso de anteproyectos organizado por @culturaypatrimonioec @caepichincha\n\nHan sido meses de trabajo intenso junto a @mendozapartida_architecture de España y\n@estudioamerica2 de Brasil y un maravilloso equipo de asesores y colaboradores.\n\n•La dimensión simbólica de este complejo cultural, se ha abordado desde los valores que representa, es decir, como un lugar de encuentro y construcción ciudadana, generando una relación de proximidad con el usuario a través de la escala y la proporción de los espacios públicos y edificados y a través de una planta baja muy abierta y porosa.\n\nUn proyecto que nace de leer el sitio, de la voluntad de coser la ciudad y las tramas urbanas existentes en este punto, se propone un sistema de barras paralelas orientadas hacia La Carolina, unidas por patios de luz y sombra, envueltas en una sola piel de ladrillo: una pieza compacta y monumental por fuera, porosa y cercana por dentro. En su centro, —el Espacio Ecuador— recibe al visitante y articula el recorrido entre salas permanentes, temporales, mediateca, biblioteca y un mirador hacia la ciudad.•\n\nGracias a todo el equipo por esta experiencia compartida 🙌\n\nMCM+A taller de arquitectura, Mendoza Partida, Estúdio América\n@pmoreiraviteri @yadhialvarez @naticorralf @mara_partida @estudioamerica2\n\nEspecialistas: Ernesto Bilbao, Ricardo Rubiales, Ana María Armijos, Jorge Vintimilla.\n@exbp2009 @anamariaarmijos @ric.rubiales\n\nEquipo: Marcelo Gualotuña, Renato Orrego, Iván Mora, Antonio Moreira, Ana P. Vernaza,\nAnita Mora, Esteban Guerrero, Francisca Echeverría, Karen González, José Bernal, Evelyn\nTaipe, Romina Pérez, Rosario Zamudio.\n\n@renorrego @ivanemilio22 @antuann.mc @voy_a_ser_yo @anapaulavernaza\n@anita_0053 @estebanguerrero7 @kren_369\n@jose_david1492 @kikaecheve\n\nRenders: @show_me_the_project",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/02-mcma-mp-ea/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 02 - MCMA-MP-EA - MCM+A - Instagram completo - [instagram.md](02-mcma-mp-ea/instagram.md)"
+      }
+    },
+    {
+      "id": "sanaa-a0-cpa-jhs",
+      "orden_referencia": 3,
+      "nombre_proyecto": null,
+      "equipo": "SANAA + A0-CPA-JHS",
+      "director": "Arq. Kazuyo Sejima",
+      "pais": "Japón / Ecuador",
+      "estado_concurso": "tercer_lugar",
+      "posicion_oficial": 3,
+      "premio_o_mencion": "Tercer lugar",
+      "frontend_status": "usable",
+      "concepto_corto": "Capas superpuestas que relacionan historia, cultura y paisaje.",
+      "descripcion_frontend": "Concibe el MuNa como un conjunto de capas horizontales que evocan la estratificación del tiempo. Patios y vacíos verticales conectan los niveles del edificio y relacionan historia, cultura, paisaje y recorrido público.",
+      "concepto_fuente_estado": "confirmado_por_medios",
+      "imagenes": [
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/01.webp",
+          "tipo": "render_aereo",
+          "alt": "Render aéreo de la propuesta de SANAA + A0-CPA-JHS para el MuNa.",
+          "credito": "Primicias / redes sociales",
+          "fuente_url": "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/02.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 2 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/03.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 3 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/04.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 4 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/05.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 5 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/06.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 6 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/07.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 7 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/08.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 8 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/09.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 9 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/10.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 10 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/03-sanaa-a0-cpa-jhs/11.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 11 de SANAA + A0-CPA-JHS para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://www.primicias.ec/entretenimiento/cultura/nuevo-museo-nacional-ecuador-muna-quito-diseno-ganadores-concurso-127249/",
+        "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+      ],
+      "instagram": {
+        "numero": "03",
+        "estudio": "SANAA + A0-CPA-JHS",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/caaporarq/p/DaecpmRDe11",
+        "url": "https://www.instagram.com/caaporarq/p/DaecpmRDe11",
+        "enlace_estado": "disponible",
+        "texto_original": "Fue un honor participar en el concurso del MUNA, con un equipo multidisciplinario arquitectos, museógrafos, artistas, ingenieros. Recibimos el tercer puesto con mucho agradecimiento. \n\nEcuador es un país excepcional, una sola nación tejida por una extraordinaria diversidad de pueblos, culturas y ecosistemas. A pesar de su reducido tamaño, es uno de los diecisiete países megadiversos del mundo. Su riqueza biológica encuentra eco en una historia profunda y una notable diversidad cultural y lingüística. Nuestra propuesta para el nuevo Museo Nacional celebra esta síntesis entre diversidad y unidad, entre paisaje y cultura, entre lo ancestral y lo contemporáneo. Inspirado en las culturas precolombinas y poscolombinas, el proyecto adopta el círculo como expresión de memoria colectiva, encuentro y conexión con el cosmos. Vacíos circulares atraviesan el edificio como reinterpretaciones contemporáneas de estas tradiciones, vinculando la tierra y el cielo, las colecciones, los programas educativos y el parque en un paisaje cultural continuo. Las curvas del museo evocan el perfil de las montañas y establecen un diálogo con el volcán Pichincha, integrando el edificio al paisaje de Quito. Desarrollado junto a asesores indígenas, afroecuatorianos y mestizos, el proyecto concibe el museo como un sistema de plazas verticales e interconectadas que promueve la participación de todos los ecuatorianos. Mercados, quioscos, conchas acústicas, plataformas tecnológicas y jardines agroecológicos convierten al museo en un lugar vivo de encuentro, celebración e intercambio, donde el conocimiento conecta a las personas con su territorio, su historia y el cosmos.\n\nEl concurso fue organizado por @museonacionalecuador y @caepichincha \n\nEquipo: \nSanaa @sanaa_jimusho \nCaá Porá Arquitectura @caaporarq \nEstudio A0 @a0.estudio \nJerome Haferd Studio @jeromehaferdstudio \nTaller Capital @tallercapital\nOficina de Diseño Colaborativo @ocd_oficina \nDVDL @dvdl.co \nMonica Vorbeck @monicavorbeck \nEduardo Kohn\nManari Ushigua @manariushigua",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/03-sanaa-a0-cpa-jhs/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 03 - SANAA + A0-CPA-JHS - Nombre de proyecto pendiente - Instagram completo - [instagram.md](03-sanaa-a0-cpa-jhs/instagram.md)"
+      }
+    },
+    {
+      "id": "b720-lera",
+      "orden_referencia": 4,
+      "nombre_proyecto": "Tipografía de Memoria",
+      "equipo": "B720 Arquitectura & LERA",
+      "director": "Arq. Fermin Vazquez Huarte-Mendicoa",
+      "pais": "España",
+      "estado_concurso": "mencion_honor",
+      "posicion_oficial": null,
+      "premio_o_mencion": "Mención de honor",
+      "frontend_status": "usable_sin_render",
+      "concepto_corto": "Proyecto reconocido con mención de honor; concepto ampliado pendiente de fuente pública.",
+      "descripcion_frontend": "La Hora reporta que B720 Arquitectura & LERA recibió una mención de honor por el proyecto Tipografía de Memoria. No se encontró una descripción pública verificable ni render directo descargable en fuentes abiertas.",
+      "concepto_fuente_estado": "nombre_confirmado_concepto_pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/04-b720-lera/01.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 1 de Tipografía de Memoria para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://www.lahora.com.ec/sociedad/museo-nacional-del-ecuador-ya-tiene-diseno-y-costara-100-millones-20260706-0009.html",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "04",
+        "estudio": "B720 Arquitectura & LERA",
+        "proyecto": "Tipografía de Memoria",
+        "enlace_raw": "(https://www.instagram.com/b720arquitectos/)",
+        "url": "https://www.instagram.com/b720arquitectos/",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/04-b720-lera/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 04 - B720 Arquitectura & LERA - Tipografia de Memoria - Instagram completo - [instagram.md](04-b720-lera/instagram.md)"
+      }
+    },
+    {
+      "id": "consorcio-norte-del-sur",
+      "orden_referencia": 5,
+      "nombre_proyecto": "Estratos de la Memoria",
+      "equipo": "Consorcio Norte del Sur",
+      "director": "Arq. Daniel Bonilla Ramirez",
+      "pais": "Colombia / Ecuador",
+      "estado_concurso": "mencion_honor",
+      "posicion_oficial": null,
+      "premio_o_mencion": "Mención de honor",
+      "frontend_status": "usable",
+      "concepto_corto": "Estratos de la Memoria: volumen horizontal y torre urbana reconocidos con mención de honor.",
+      "descripcion_frontend": "La Hora reporta que Consorcio Norte del Sur recibió una mención de honor por Estratos de la Memoria. Diez+Muller publicó una imagen del proyecto y confirma la mención; la memoria conceptual completa sigue pendiente de una fuente abierta.",
+      "concepto_fuente_estado": "render_confirmado_concepto_pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/01.webp",
+          "tipo": "render_exterior",
+          "alt": "Render exterior de Estratos de la Memoria, propuesta de Consorcio Norte del Sur para el MuNa.",
+          "credito": "Diez+Muller Arquitectos / Facebook",
+          "fuente_url": "https://www.facebook.com/DiezMullerArquitectos/posts/1492341336030560/"
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/02.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 2 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/03.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 3 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/04.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 4 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/05.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 5 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/06.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 6 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/07.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 7 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/08.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 8 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/09.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 9 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/10.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 10 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/11.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 11 de Estratos de la Memoria para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/05-consorcio-norte-del-sur/12.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 12 de Estratos de la Memoria para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://www.lahora.com.ec/sociedad/museo-nacional-del-ecuador-ya-tiene-diseno-y-costara-100-millones-20260706-0009.html",
+        "https://www.facebook.com/DiezMullerArquitectos/posts/1492341336030560/",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "05",
+        "estudio": "Consorcio Norte del Sur",
+        "proyecto": "Estratos de la Memoria",
+        "enlace_raw": "https://www.instagram.com/tab_daniel.bonilla",
+        "url": "https://www.instagram.com/tab_daniel.bonilla",
+        "enlace_estado": "disponible",
+        "texto_original": "Estamos felices de anunciar que obtuvimos MENCIÓN DE HONOR en el Concurso Internacional de Anteproyecto Arquitectónico para el nuevo Museo Nacional del Ecuador (MUNA) en Quito, Ecuador.\n.\nConcurso organizado por @museonacionalecuador y @CAEPichincha\n.\nEl museo se concibe como un nuevo referente urbano y nacional, diseñado para ser reconocible y legible desde múltiples puntos de la ciudad, consolidando a la capital como un destino cultural de referencia. A través de su masividad tectónica, su materialidad arraigada al territorio y su escala institucional, el edificio emerge no como un objeto de estridencia formal, sino como un hito solemne y potente; un agente unificador que pacifica su entorno y se erige, con orgullo, como el símbolo arquitectónico definitivo de nuestro patrimonio.\n\nEstratos de la Memoria es un obra sensible, armónica, contextual y emblemática. Participativa, formativa, factible y lúdica / un ente vivo en la ciudad, una nueva centralidad del Ecuador.\n.\nTrabajo en colaboración entre queridos colegas y amigos: @mec_arq + @tab_daniel.bonilla + @diezmuller + @martinezarquitectura\n.\nEquipo de Trabajo: @maffe.guerrero @mateor25 @lauragarciazu @felipe20sanchez @desdeeljardin @emilytorrespbe @emilytorrespbe @dariosancar @sofia_giraldop @felipechiquiza_ @saraivergel @mariana_salguero04 @abbyhtaa @valegarzzon @damayorgan @ns_nicolas_sanchez @juanrmrzr\n\nAsesoría museográfica: @ceb.estudio\n.\nRenders: @mateor25\n.\n2026\n.\n#architecture #designarchitecture #arquitectura #architecturecompetition",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/05-consorcio-norte-del-sur/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 05 - Consorcio Norte del Sur - Estratos de la Memoria - Instagram completo - [instagram.md](05-consorcio-norte-del-sur/instagram.md)"
+      }
+    },
+    {
+      "id": "najas-arata-isozaki",
+      "orden_referencia": 6,
+      "nombre_proyecto": null,
+      "equipo": "Najas Arquitectos - Arata Isozaki",
+      "director": "Arq. Esteban Javier Najas Raad",
+      "pais": "Ecuador / Japón",
+      "estado_concurso": "finalista_confirmado_por_medio",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "usable",
+      "concepto_corto": "Esfera central, piel cerámica 3D y museografía organizada en ejes curatoriales.",
+      "descripcion_frontend": "Najas Arquitectos describe su respuesta para el MuNa como una propuesta no seleccionada que merece entrar en la conversación. Sus publicaciones muestran un interior circular con una esfera central, una piel cerámica impresa en 3D con arcilla ecuatoriana para modular luz y acústica, y una museografía organizada en 17 momentos y cinco ejes curatoriales.",
+      "concepto_fuente_estado": "confirmado_por_equipo",
+      "imagenes": [
+        {
+          "src": "imagenes/06-najas-arata-isozaki/01.webp",
+          "tipo": "imagen",
+          "alt": "Imagen del proyecto de Najas Arquitectos - Arata Isozaki.",
+          "credito": "Archivo local"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/02.webp",
+          "tipo": "render_aereo",
+          "alt": "Render de la propuesta de Najas Arquitectos - Arata Isozaki para el Museo Nacional del Ecuador.",
+          "credito": "Primicias / cortesia",
+          "fuente_url": "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/03.webp",
+          "tipo": "render_interior",
+          "alt": "Render interior circular de la propuesta de Najas Arquitectos - Arata Isozaki para el MuNa.",
+          "credito": "Najas Arquitectos / YouTube",
+          "fuente_url": "https://www.youtube.com/watch?v=1Dx8vwiCLgo"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/04.webp",
+          "tipo": "render_detalle",
+          "alt": "Detalle interior de la propuesta de Najas Arquitectos - Arata Isozaki para el MuNa.",
+          "credito": "Najas Arquitectos / Instagram",
+          "fuente_url": "https://www.instagram.com/p/Dag0EZ4EaXU/"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/05.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 4 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/06.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 5 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/07.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 6 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/08.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 7 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/09.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 8 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/10.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 9 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/11.webp",
+          "tipo": "lamina_concurso",
+          "alt": "Lamina ACTO 1 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa.",
+          "credito": "Najas Arquitectos / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DadoDzmmAhg/"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/12.webp",
+          "tipo": "lamina_concurso",
+          "alt": "Lamina ACTO 2 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa.",
+          "credito": "Najas Arquitectos / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DadoDzmmAhg/"
+        },
+        {
+          "src": "imagenes/06-najas-arata-isozaki/13.webp",
+          "tipo": "lamina_concurso",
+          "alt": "Lamina ACTO 3 de Najas Arquitectos - Arata Isozaki para el nuevo MuNa.",
+          "credito": "Najas Arquitectos / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DadoDzmmAhg/"
+        }
+      ],
+      "fuentes": [
+        "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/",
+        "https://www.instagram.com/p/DadoDzmmAhg/",
+        "https://www.instagram.com/p/Dagi9KfGFYu/",
+        "https://www.instagram.com/p/Dag0EZ4EaXU/",
+        "https://www.youtube.com/watch?v=1Dx8vwiCLgo",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "06",
+        "estudio": "Najas Arquitectos - Arata Isozaki",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/p/DadoDzmmAhg/",
+        "url": "https://www.instagram.com/p/DadoDzmmAhg/",
+        "enlace_estado": "disponible",
+        "texto_original": "Este video resume esa visión en diez minutos.\n\nNada de esto habría sido posible sin un extraordinario equipo multidisciplinario de 28 profesionales de 8 países, del cual cerca del 70% fuimos ecuatorianos.\n\nEquipo: @najasarquitectos  Arata Isozaki & Associates  @a.morf.jp \n\n🇪🇨 Esteban Najas @enajas \n🇪🇨 Sebastián Montenegro @sebasmontenegro \n🇦🇷 Martín Antelo @martinrockarqroll \n🇪🇨 Nicolás Morabowen @nmorabowen \n🇪🇨 José Fernández Salvador @josefernandez.salvador \n🇪🇨 Adriana Mejía \n🇪🇨 Lissette Lozano @liz_y_21 \n🇪🇨 Andrea Vallejo\n🇪🇨 Carlos Paredes \n🇪🇨 Jaire Cagigal @mssmrdr2810 \n🇪🇨 Juan Francisco Mayorga @juanfranmayorga \n🇬🇧 Michael Mak Davies\n🇪🇨 Josué Serrano @jx.serrano10 \n🇪🇨 Marcelo Suárez @marcelosuarez2209 \n🇪🇨 Renato Ávila @renatoavilaclaro \n🇪🇨 Michel Dreyer @emedre \n🇪🇨 Esteban Naranjo\n🇪🇨 Mateo Proaño @mateopro \n🇪🇨 Ernesto Córdova @ernesto.cordova2883 \n🇯🇵 Ko Oono @ko_oono \n🇱🇧 Karim Chahal @k.sunahara \n🇯🇵 Sung Min\n🇯🇵 Haruka Hanada\n🇯🇵 Naoto Ohbuchi\n🇵🇱 Ewa Sroczyńska\n🇩🇪 Miriam Wuestefeld @wuestefeld.studio \n🇩🇪 Benjamin Nadjib\n🇩🇴 Yasmin Castillo @yasmincc @1moku_spain \n\n@automater.pro @acimco_ \n\nMi más profundo agradecimiento a cada uno de ustedes. Trabajar con un equipo de este nivel fue un privilegio y una experiencia que recordaré siempre.\n\nY, por supuesto, felicitaciones al equipo ganador. Espero que el Ecuador tenga el gran Museo Nacional que merece.",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/06-najas-arata-isozaki/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 06 - Najas Arquitectos - Arata Isozaki - Nombre de proyecto pendiente - Instagram completo - [instagram.md](06-najas-arata-isozaki/instagram.md)"
+      }
+    },
+    {
+      "id": "nieto-sobejano-intemperie-empty-arup",
+      "orden_referencia": 7,
+      "nombre_proyecto": null,
+      "equipo": "NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP",
+      "director": "Arq. Fuensanta Nieto",
+      "pais": "España / Ecuador",
+      "estado_concurso": "finalista_confirmado_por_medio",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "usable",
+      "concepto_corto": "Propuesta finalista con gran pieza horizontal y relación paisajística con el entorno.",
+      "descripcion_frontend": "Primicias identifica esta propuesta como una de las finalistas destacadas. La fuente publica el render, pero no incluye una memoria conceptual detallada; la descripción debe mantenerse breve hasta conseguir texto del equipo.",
+      "concepto_fuente_estado": "render_confirmado_concepto_pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/07-nieto-sobejano-intemperie-empty-arup/01.webp",
+          "tipo": "render_exterior",
+          "alt": "Render de la propuesta de NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP para el MuNa.",
+          "credito": "Primicias / cortesia",
+          "fuente_url": "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/"
+        }
+      ],
+      "fuentes": [
+        "https://www.primicias.ec/entretenimiento/cultura/diseno-museo-nacional-ecuador-opciones-opinion-redes-sociales-127344/",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "07",
+        "estudio": "NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/nietosobejano/?hl=en",
+        "url": "https://www.instagram.com/nietosobejano/?hl=en",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/07-nieto-sobejano-intemperie-empty-arup/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 07 - NietoSobejano RFS + Intemperie Studio + EMPTY + ARUP - Nombre de proyecto pendiente - Instagram completo - [instagram.md](07-nieto-sobejano-intemperie-empty-arup/instagram.md)"
+      }
+    },
+    {
+      "id": "diego-oleas",
+      "orden_referencia": 8,
+      "nombre_proyecto": null,
+      "equipo": "Diego Patricio Oleas Serrano",
+      "director": "Arq. Diego Patricio Oleas Serrano",
+      "pais": "Ecuador",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "08",
+        "estudio": "Diego Patricio Oleas Serrano",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "[N/A](https://arqoa.com/)",
+        "url": "https://arqoa.com/",
+        "enlace_estado": "no_disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/08-diego-oleas/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "revisado_sin_instagram",
+        "etiqueta": "Revisado sin Instagram",
+        "nota": "Fuente web: https://arqoa.com/.",
+        "linea_original": "- [x] 08 - Diego Patricio Oleas Serrano - Nombre de proyecto pendiente - Revisado sin Instagram; fuente web: https://arqoa.com/ - [instagram.md](08-diego-oleas/instagram.md)"
+      }
+    },
+    {
+      "id": "brasil-arquitetura",
+      "orden_referencia": 9,
+      "nombre_proyecto": null,
+      "equipo": "Brasil Arquitetura",
+      "director": "Arq. Marcelo Carvalho Ferraz",
+      "pais": "Brasil",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "09",
+        "estudio": "Brasil Arquitetura",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/marcelo_ferraz_arq/",
+        "url": "https://www.instagram.com/marcelo_ferraz_arq/",
+        "enlace_estado": "disponible",
+        "texto_original": "[N/A](https://www.instagram.com/_airesmateus/)",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/09-brasil-arquitetura/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 09 - Brasil Arquitetura - Nombre de proyecto pendiente - Instagram completo - [instagram.md](09-brasil-arquitetura/instagram.md)"
+      }
+    },
+    {
+      "id": "aires-mateus",
+      "orden_referencia": 10,
+      "nombre_proyecto": null,
+      "equipo": "Aires Mateus III, LDA",
+      "director": "Arq. Manuel Aires Mateus",
+      "pais": "Portugal",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "10",
+        "estudio": "Aires Mateus III, LDA",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/_airesmateus/",
+        "url": "https://www.instagram.com/_airesmateus/",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/10-aires-mateus/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 10 - Aires Mateus III, LDA - Nombre de proyecto pendiente - Instagram completo - [instagram.md](10-aires-mateus/instagram.md)"
+      }
+    },
+    {
+      "id": "undurraga-deves",
+      "orden_referencia": 11,
+      "nombre_proyecto": null,
+      "equipo": "Undurraga Deves Arquitectos",
+      "director": "Arq. Cristian Undurraga Saavedra",
+      "pais": "Chile",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "11",
+        "estudio": "Undurraga Deves Arquitectos",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/undurraga.deves/",
+        "url": "https://www.instagram.com/undurraga.deves/",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/11-undurraga-deves/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 11 - Undurraga Deves Arquitectos - Nombre de proyecto pendiente - Instagram completo - [instagram.md](11-undurraga-deves/instagram.md)"
+      }
+    },
+    {
+      "id": "arquitetos-associados",
+      "orden_referencia": 12,
+      "nombre_proyecto": "Museu Nacional do Equador",
+      "equipo": "Arquitetos Associados",
+      "director": "Arq. Paula Zasnicoff Cardoso",
+      "pais": "Brasil",
+      "estado_concurso": "propuesta_etapa_2_confirmada_por_equipo",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "usable",
+      "concepto_corto": "Luz ecuatorial, paisaje volcánico y materialidad de cobre y basalto.",
+      "descripcion_frontend": "La propuesta parte de la condición geográfica que da nombre al Ecuador: la línea ecuatorial y su luz solar. Una incisión este-oeste atraviesa el volumen y define el acceso; otros cortes orientan vistas hacia el Guagua Pichincha y el parque La Carolina. La materialidad combina cobre, como memoria de las culturas originarias y registro del paso del tiempo, con basalto ligado a la geología volcánica del país.",
+      "concepto_fuente_estado": "confirmado_por_equipo",
+      "imagenes": [
+        {
+          "src": "imagenes/12-arquitetos-associados/01.webp",
+          "tipo": "instagram_slide",
+          "alt": "Slide del proyecto Museu Nacional do Equador de Arquitetos Associados.",
+          "credito": "Arquitetos Associados / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DagzY5qlHXU/"
+        },
+        {
+          "src": "imagenes/12-arquitetos-associados/02.webp",
+          "tipo": "instagram_slide",
+          "alt": "Slide del proyecto Museu Nacional do Equador de Arquitetos Associados.",
+          "credito": "Arquitetos Associados / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DagzY5qlHXU/"
+        },
+        {
+          "src": "imagenes/12-arquitetos-associados/03.webp",
+          "tipo": "instagram_slide",
+          "alt": "Slide del proyecto Museu Nacional do Equador de Arquitetos Associados.",
+          "credito": "Arquitetos Associados / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DagzY5qlHXU/"
+        },
+        {
+          "src": "imagenes/12-arquitetos-associados/04.webp",
+          "tipo": "instagram_slide",
+          "alt": "Slide del proyecto Museu Nacional do Equador de Arquitetos Associados.",
+          "credito": "Arquitetos Associados / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DagzY5qlHXU/"
+        },
+        {
+          "src": "imagenes/12-arquitetos-associados/05.webp",
+          "tipo": "instagram_slide",
+          "alt": "Slide del proyecto Museu Nacional do Equador de Arquitetos Associados.",
+          "credito": "Arquitetos Associados / Instagram",
+          "fuente_url": "https://www.instagram.com/p/DagzY5qlHXU/"
+        }
+      ],
+      "fuentes": [
+        "https://www.instagram.com/p/DagzY5qlHXU/",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "12",
+        "estudio": "Arquitetos Associados",
+        "proyecto": "Museu Nacional do Equador",
+        "enlace_raw": "https://www.instagram.com/p/DagzY5qlHXU/",
+        "url": "https://www.instagram.com/p/DagzY5qlHXU/",
+        "enlace_estado": "disponible",
+        "texto_original": "MUSEU NACIONAL DO EQUADOR \nConcurso . 2ª Etapa\n\nComo imaginar um museu inexoravelmente vinculado a um lugar, a um país e a uma cultura?\n\nNossa proposta toma as características mais singulares do Equador para construir uma arquitetura capaz de expressar sua identidade. Partimos da condição que dá nome ao país: sua localização sobre a Linha do Equador, a metade do mundo. A luz solar, reconhecida desde as culturas originárias como um fenômeno singular desse território, torna-se o elemento gerador do edifício. Uma incisão precisa atravessa o volume no sentido leste-oeste, permitindo a passagem da luz e conformando o espaço de acesso. Geografia e luz somam-se para construir a experiência de chegada ao Museu.\n\nA segunda condição é a diversidade natural do país. De Galápagos à Amazônia, passando pelos Andes, a paisagem marcada pela atividade vulcânica e pelos movimentos tectônicos informa a composição do edifício. O corte principal divide o volume em duas partes, enquanto incisões nas esquinas orientam vistas para duas referências fundamentais de Quito: o Guagua Pichincha e o Parque La Carolina.\n\nA materialidade do edifício reforça sua relação com o território por meio de uma paleta material reduzida. Utilizado pelas culturas equatorianas há milênios, o cobre reveste o edifício e, ao oxidar naturalmente, registra a passagem do tempo. Em contraposição, o basalto, empregado nos pisos térreos e núcleos estruturais, remete à geologia que molda a paisagem do país. Pedra e metal evocam a ancestralidade da paisagem natural equatoriana, ao mesmo tempo que repercutem e interpretam, em um artefato contemporâneo, a aplicação de materiais presentes nas coleções do próprio museu, testemunhas da vitalidade e do domínio tecnológico dos povos originários, lançando-os ao futuro para afirmar a identidade do novo Museu Nacional.\n\nAutores:\nAlexandre Brasil, Bruno Santa Cecília, Carlos Alberto Maciel, Paula Zasnicoff, Rafael Gil, Carolina Miguez e Marcos Vinícius Lourenço\n\nColaboradores:\nIsabela Gomide, Renan Maia e Clara Valle\n\nConsultores:\nEstrutura: Marcio Gonçalves \nSustentabilidade: Roberta Vieira\nClimatização: Greenwat\nDireção de arte: Estúdio Guayabo\n_\nProjeto completo no site\n\nhttps://www.instagram.com/p/DagzY5qlHXU/?img_index=9",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/12-arquitetos-associados/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 12 - Arquitetos Associados - Museu Nacional do Equador - Instagram completo - [instagram.md](12-arquitetos-associados/instagram.md)"
+      }
+    },
+    {
+      "id": "mario-cucinella",
+      "orden_referencia": 13,
+      "nombre_proyecto": null,
+      "equipo": "Mario Cucinella Architects SURL",
+      "director": "Arq. Mario Cucinella",
+      "pais": "Italia",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/13-mario-cucinella/01.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 1 de Mario Cucinella Architects SURL para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "13",
+        "estudio": "Mario Cucinella Architects SURL",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/mario_cucinella_architects/",
+        "url": "https://www.instagram.com/mario_cucinella_architects/",
+        "enlace_estado": "disponible",
+        "texto_original": "Pendiente.",
+        "texto_estado": "pendiente",
+        "archivo_original": "proyectos-muna/13-mario-cucinella/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": false,
+        "estado": "pendiente",
+        "etiqueta": "Pendiente: hay perfil, falta texto",
+        "nota": "Hay perfil, falta texto.",
+        "linea_original": "- [ ] 13 - Mario Cucinella Architects SURL - Nombre de proyecto pendiente - Pendiente: hay perfil, falta texto - [instagram.md](13-mario-cucinella/instagram.md)"
+      }
+    },
+    {
+      "id": "productora",
+      "orden_referencia": 14,
+      "nombre_proyecto": null,
+      "equipo": "PRODUCTORA",
+      "director": "Arq. Carlos Bedoya Ikeda",
+      "pais": "México / Ecuador",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. PRODUCTORA confirma que lideró la propuesta junto a Handel Guayasamín, Eduardo Soux, Transsolar, OJB, Asli Cicek y Pentagram. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://productora-df.com.mx/en/news/concurso-museo-nacional-del-ecuador/",
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "14",
+        "estudio": "PRODUCTORA",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/productora_df/",
+        "url": "https://www.instagram.com/productora_df/",
+        "enlace_estado": "disponible",
+        "texto_original": "Competition – National Museum of Ecuador\n03 / 30 / 2026 | AWARDS\nWe are thrilled that our team—led by PRODUCTORA and Handel Guayasamín—has been selected to participate in the Second Stage of the Competition for the new National Museum of Ecuador . This open international call, sparked widespread interest within the global architectural community, receiving submissions from over 27 countries. Among the 20 teams selected to advance to Stage 2 are—among others—Aires Mateus, OMA, SANAA, Rafael Viñoly, Rafael Moneo, Arata Isozaki, SOM, Campo Baeza, BIG (Bjarke Ingels Group), etc. / Our Team: PRODUCTORA + Handel Guayasamín + Eduardo Soux  + Transsolar KlimaEngineering + OJB Landscape Architecture + Asli Cicek + Pentagram",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/14-productora/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 14 - PRODUCTORA - Nombre de proyecto pendiente - Instagram completo - [instagram.md](14-productora/instagram.md)"
+      }
+    },
+    {
+      "id": "bermudez-endara",
+      "orden_referencia": 15,
+      "nombre_proyecto": null,
+      "equipo": "Bermúdez + Endara Arquitectos",
+      "director": "Arq. Daniel Bermúdez",
+      "pais": "Colombia / Ecuador",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/15-bermudez-endara/01.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 1 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/02.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 2 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/03.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 3 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/04.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 4 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/05.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 5 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/06.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 6 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/07.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 7 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/08.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 8 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/09.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 9 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/10.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 10 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        },
+        {
+          "src": "imagenes/15-bermudez-endara/11.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 11 de Bermúdez + Endara Arquitectos para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "15",
+        "estudio": "Bermudez + Endara Arquitectos",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/p/DagfTg6oLwd/",
+        "url": "https://www.instagram.com/p/DagfTg6oLwd/",
+        "enlace_estado": "disponible",
+        "texto_original": "Estamos emocionados de compartir nuestra propuesta para el “ Nuevo Museo Nacional del Ecuador “ , como parte de uno de los 17 equipos finalistas !\n\nBogotá / Colombia ; Quito / Ecuador\n\nAEQUATOR\n0°13’12”S\n\nEl proyecto parte de un plano elevado, arquetípico de la arquitectura prehispánica y colonial ecuatoriana, que funciona como plaza pública de encuentro y como atalaya para contemplar el espacio urbano articulador del contexto inmediato : El parque de La Carolina.\n\nDetrás de la plaza elevada y a manera de paisaje ascendente de reminiscencia andina, un jardín vertical de esculturas permite deambular de forma libre a través de una plataforma de gran flexibilidad y racionalidad pensada para albergar un nodo cultural de carácter nacional pero de impacto internacional.\nLos espacios culturales, cambiantes por definición, piden un soporte de carácter infraestructural flexible que permita la interacción constante, el cambio y la simultaneidad.\n\nEquipo :\n\nENDARA ARQUITECTOS , BERMÚDEZ ARQUITECTOS , DAVID DELGADO ARQUITECTOS\n\n@bermudezarquitectos @ddaarquitectos @chule101 @anamariaendara\n\n#muna #museonacionaldelecuador #concursomuna #nuevomuseonacional #museumarchitecture",
+        "texto_estado": "copiado",
+        "archivo_original": "proyectos-muna/15-bermudez-endara/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Tiene enlace/fuente y texto copiado.",
+        "linea_original": "- [x] 15 - Bermudez + Endara Arquitectos - Nombre de proyecto pendiente - Instagram completo - [instagram.md](15-bermudez-endara/instagram.md)"
+      }
+    },
+    {
+      "id": "oma-afra",
+      "orden_referencia": 16,
+      "nombre_proyecto": null,
+      "equipo": "OMA + AFRA",
+      "director": "Arq. David Gianotten & Arq. Pablo Ferreiro",
+      "pais": "Países Bajos",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "16",
+        "estudio": "OMA + AFRA",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "N/A",
+        "url": null,
+        "enlace_estado": "no_disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/16-oma-afra/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "revisado_sin_instagram",
+        "etiqueta": "Revisado sin Instagram",
+        "nota": "Ya se reviso y se marco como N/A.",
+        "linea_original": "- [x] 16 - OMA + AFRA - Nombre de proyecto pendiente - Revisado sin Instagram - [instagram.md](16-oma-afra/instagram.md)"
+      }
+    },
+    {
+      "id": "rafael-vinoly",
+      "orden_referencia": 17,
+      "nombre_proyecto": null,
+      "equipo": "Rafael Viñoly Architects",
+      "director": "Arq. Bassam Komati",
+      "pais": "Estados Unidos / Ecuador",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "17",
+        "estudio": "Rafael Vinoly Architects",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/rva_ny",
+        "url": "https://www.instagram.com/rva_ny",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/17-rafael-vinoly/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 17 - Rafael Vinoly Architects - Nombre de proyecto pendiente - Instagram completo - [instagram.md](17-rafael-vinoly/instagram.md)"
+      }
+    },
+    {
+      "id": "moneomoneo-brockmarvel",
+      "orden_referencia": 18,
+      "nombre_proyecto": null,
+      "equipo": "MoneoMoneo BrockMarvel",
+      "director": "Arq. Rafael Moneo & Arq. Hayden Salter",
+      "pais": "España / Estados Unidos",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [
+        {
+          "src": "imagenes/18-moneomoneo-brockmarvel/01.webp",
+          "tipo": "imagen",
+          "alt": "Imagen 1 de MoneoMoneo BrockMarvel para el nuevo MuNa."
+        }
+      ],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "18",
+        "estudio": "MoneoMoneo BrockMarvel",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "",
+        "url": null,
+        "enlace_estado": "pendiente",
+        "texto_original": "Pendiente.",
+        "texto_estado": "pendiente",
+        "archivo_original": "proyectos-muna/18-moneomoneo-brockmarvel/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": false,
+        "estado": "pendiente",
+        "etiqueta": "Pendiente: falta enlace y texto",
+        "nota": "Falta enlace y texto.",
+        "linea_original": "- [ ] 18 - MoneoMoneo BrockMarvel - Nombre de proyecto pendiente - Pendiente: falta enlace y texto - [instagram.md](18-moneomoneo-brockmarvel/instagram.md)"
+      }
+    },
+    {
+      "id": "som",
+      "orden_referencia": 19,
+      "nombre_proyecto": null,
+      "equipo": "Skidmore, Owings & Merrill (SOM)",
+      "director": "Arq. Jose Luis Palacios & Arq. Susan Bartley",
+      "pais": "Estados Unidos",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "19",
+        "estudio": "Skidmore, Owings & Merrill (SOM)",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "",
+        "url": null,
+        "enlace_estado": "pendiente",
+        "texto_original": "Pendiente.",
+        "texto_estado": "pendiente",
+        "archivo_original": "proyectos-muna/19-som/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": false,
+        "estado": "pendiente",
+        "etiqueta": "Pendiente: falta enlace y texto",
+        "nota": "Falta enlace y texto.",
+        "linea_original": "- [ ] 19 - Skidmore, Owings & Merrill (SOM) - Nombre de proyecto pendiente - Pendiente: falta enlace y texto - [instagram.md](19-som/instagram.md)"
+      }
+    },
+    {
+      "id": "big-efe-dlps",
+      "orden_referencia": 20,
+      "nombre_proyecto": null,
+      "equipo": "BIG + EFE + DLPS",
+      "director": "Arq. Thomas Christoffersen & Arq. Felipe Escudero",
+      "pais": "Dinamarca / Ecuador",
+      "estado_concurso": "seleccionado_etapa_1",
+      "posicion_oficial": null,
+      "premio_o_mencion": null,
+      "frontend_status": "pendiente_confirmar_finalista",
+      "concepto_corto": "Equipo seleccionado para Etapa 2; concepto de anteproyecto pendiente de fuente pública.",
+      "descripcion_frontend": "La fuente oficial confirma al equipo entre los 20 seleccionados de Etapa 1. No se encontró ficha pública del anteproyecto, nombre de propuesta ni render descargable.",
+      "concepto_fuente_estado": "pendiente",
+      "imagenes": [],
+      "fuentes": [
+        "https://construccion.museonacional.gob.ec/resultados-etapa-1/"
+      ],
+      "instagram": {
+        "numero": "20",
+        "estudio": "BIG + EFE + DLPS",
+        "proyecto": "Nombre de proyecto pendiente",
+        "enlace_raw": "https://www.instagram.com/felipeeescudero/",
+        "url": "https://www.instagram.com/felipeeescudero/",
+        "enlace_estado": "disponible",
+        "texto_original": "N/A",
+        "texto_estado": "no_disponible",
+        "archivo_original": "proyectos-muna/20-big-efe-dlps/instagram.md"
+      },
+      "checklist_instagram": {
+        "completado": true,
+        "estado": "instagram_completo",
+        "etiqueta": "Instagram completo",
+        "nota": "Checklist original lo marcaba como completo; el texto original esta marcado como N/A en instagram.",
+        "linea_original": "- [x] 20 - BIG + EFE + DLPS - Nombre de proyecto pendiente - Instagram completo - [instagram.md](20-big-efe-dlps/instagram.md)"
+      }
+    }
+  ]
+}
